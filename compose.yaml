@@ -1,6 +1,6 @@
 services:
   mysql:
-    image: mariadb:11.2
+    image: mariadb:12
     container_name: mariadb
     restart: on-failure
     environment:
@@ -20,14 +20,14 @@ services:
       - redis
 
   nginx:
-    image: nginx:1.25.3-alpine
+    image: nginx:1.29-alpine
     container_name: nginx-alpine
     restart: on-failure
     depends_on:
       - php
 
   redis:
-    image: redis:7.2-alpine
+    image: redis:8.6-alpine
     container_name: redis-cache
     restart: on-failure
     environment:

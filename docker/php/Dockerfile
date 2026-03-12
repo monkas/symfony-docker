@@ -1,18 +1,18 @@
 # ./docker/php/Dockerfile
 
-FROM composer:2.6.6 as composer
+FROM composer:2.9 AS composer
 
-FROM php:8.3-fpm-alpine3.19
+FROM php:8.5-fpm-alpine
 RUN apk add --no-cache \
-    bash=~5.2 \
-    git=~2.43 \
-    icu-dev=~74.1 \
+    bash=~5.3 \
+    git=~2.53 \
+    icu-dev=~78.1 \
     make
 
 RUN mkdir -p /var/www/app \
     && apk add --no-cache --virtual=.build-deps \
-        autoconf=~2.71 \
-        g++=~13.2 \
+        autoconf=~2.72 \
+        g++=~15.2 \
     && docker-php-ext-configure intl \
     && docker-php-ext-install -j"$(nproc)" intl pdo_mysql \
     && pecl install apcu \
