@@ -11,16 +11,14 @@ This project contains a Docker environment configured for Symfony projects with 
 * Create a .env file in the root directory of the project
 * Copy all the parameters from .env.dist into your .env file and adapt these parameters as needed.
 
-## Symfony and api-platform installation
-If Symfony is already present in the project, proceed to the next step; otherwise, in the project root directory, run the commands below :
-* php /usr/local/bin/composer create-project symfony/skeleton app
-* cd app
-* php /usr/local/bin/composer req api
-
 ## Docker environment installation (php, mariadb, nginx, adminer, redis)
 First, check that the ports used by the various development tools are available, then run the following commands in the project root directory:
+* mkdir -p app/public
 * sudo docker compose build --no-cache
 * sudo docker compose up -d
+
+> If no Symfony project is found in the `app/` directory, the PHP container will automatically install a fresh Symfony skeleton.
+> `app/public` must be created manually beforehand — Docker would otherwise create it as root, preventing Composer from writing into it.
 
 ## Access to the application
 * To access the application : http://localhost
